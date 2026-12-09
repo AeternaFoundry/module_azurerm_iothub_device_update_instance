@@ -14,5 +14,15 @@ resource "azurerm_iothub_device_update_instance" "iothub_device_update_instances
       id                = diagnostic_storage_account.value.id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
